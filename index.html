@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    
+    <!-- === FAVICON === -->
+    <!-- Replace public/vite.svg with your own icon. See notes below for sizes. -->
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- === PRIMARY META TAGS === -->
+    <title>Tauheed Akbar | Creative Technologist</title>
+    <meta name="description" content="The portfolio of Tauheed Akbar, a creative technologist and computer science graduate specializing in Generative AI, machine learning, and interactive web experiences." />
+    <meta name="author" content="Tauheed Akbar">
+    <meta name="keywords" content="Tauheed Akbar, Portfolio, AI Engineer, Machine Learning, Creative Technologist, React Developer, WebGL, Three.js">
+
+    <!-- === OPEN GRAPH (for LinkedIn, Facebook, etc.) === -->
+    <meta property="og:title" content="Tauheed Akbar | Creative Technologist" />
+    <meta property="og:description" content="Portfolio of a creative technologist specializing in AI, ML, and interactive web experiences." />
+    <meta property="og:type" content="website" />
+    <!-- IMPORTANT: Replace with your final deployed URL -->
+    <meta property="og:url" content="https://www.tauheedakbar.com/" /> 
+    <!-- IMPORTANT: Replace with the full URL to your profile picture -->
+    <meta property="og:image" content="https://tauheedakbar.com/profile-picture.jpg" /> 
+
+    <!-- === TWITTER CARD (for Twitter/X) === -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tauheed Akbar | Creative Technologist" />
+    <meta name="twitter:description" content="Portfolio of a creative technologist specializing in AI, ML, and interactive web experiences." />
+    <!-- IMPORTANT: Replace with the full URL to your profile picture -->
+    <meta name="twitter:image" content="https://tauheedakbar.com/profile-picture.jpg" />
+
+    <!-- === GOOGLE FONTS === -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <script type="importmap">
+    {
+      "imports": {
+        "react/": "https://aistudiocdn.com/react@^19.1.1/",
+        "react": "https://aistudiocdn.com/react@^19.1.1",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+        "three": "https://aistudiocdn.com/three@^0.180.0",
+        "@react-three/drei": "https://aistudiocdn.com/@react-three/drei@^10.7.5",
+        "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.3.0",
+        "gsap/": "https://aistudiocdn.com/gsap@^3.13.0/",
+        "gsap": "https://aistudiocdn.com/gsap@^3.13.0",
+        "@studio-freight/lenis": "https://aistudiocdn.com/@studio-freight/lenis@^1.0.42",
+        "gsap/SplitText": "https://aistudiocdn.com/gsap@^3.13.0/SplitText.js"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="root"></div>
+    <svg style="display:none">
+      <filter id="glass-distortion">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="1" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="A" result="distorted" />
+        
+        <feColorMatrix in="distorted" type="matrix" result="red" values="1 0 0 0 0 
+                                                                         0 0 0 0 0 
+                                                                         0 0 0 0 0 
+                                                                         0 0 0 1 0" />
+        <feOffset in="red" dx="2" dy="2" result="red-offset" />
+        
+        <feColorMatrix in="distorted" type="matrix" result="green" values="0 0 0 0 0 
+                                                                           0 1 0 0 0 
+                                                                           0 0 0 0 0 
+                                                                           0 0 0 1 0" />
+        
+        <feColorMatrix in="distorted" type="matrix" result="blue" values="0 0 0 0 0 
+                                                                          0 0 0 0 0 
+                                                                          0 0 1 0 0 
+                                                                          0 0 0 1 0" />
+        <feOffset in="blue" dx="-2" dy="-2" result="blue-offset" />
+        
+        <feBlend in="red-offset" in2="blue-offset" mode="screen" result="color-fringe"/>
+        <feBlend in="distorted" in2="color-fringe" mode="lighten"/>
+      </filter>
+    </svg>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
